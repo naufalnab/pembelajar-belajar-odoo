@@ -1,0 +1,596 @@
+Dokumentasi Pemahaman Odoo 19 Accounting
+1. Faktur di Odoo adalah Invoice
+
+Di Odoo, faktur berarti invoice.
+
+Faktur adalah dokumen tagihan kepada pelanggan.
+
+Alur sederhananya:
+
+Quotation
+→ Sales Order
+→ Delivery / Service selesai
+→ Customer Invoice / Faktur
+→ Payment
+→ Reconciliation
+
+Pemahaman penting:
+
+Sales Order = bukti pesanan
+Invoice / Faktur = bukti tagihan
+Payment = bukti pembayaran
+2. Customer Invoice dan Vendor Bill berbeda
+
+Sudah dipahami bahwa di Odoo ada perbedaan antara:
+
+Istilah	Arti
+Customer Invoice	Tagihan yang kita kirim ke pelanggan
+Vendor Bill	Tagihan dari supplier/vendor ke kita
+Credit Note	Pengurang/koreksi invoice customer
+Refund	Pengembalian atau koreksi nilai transaksi
+
+Jadi kalau perusahaan menagih pelanggan, pakainya Customer Invoice.
+Kalau perusahaan menerima tagihan dari vendor, pakainya Vendor Bill.
+
+3. Odoo memakai Double-Entry Bookkeeping
+
+Odoo memakai sistem double-entry accounting.
+
+Artinya setiap transaksi harus punya dua sisi:
+
+Debit
+Credit
+
+Total debit harus selalu sama dengan total kredit.
+
+Contoh saat membuat invoice customer:
+
+Debit  : Piutang Usaha
+Credit : Pendapatan
+
+Contoh saat customer membayar:
+
+Debit  : Bank
+Credit : Piutang Usaha
+
+Pemahaman penting:
+
+Setiap transaksi di Odoo tidak berdiri sendiri.
+Selalu ada akun lawan agar laporan tetap balance.
+4. Posted tidak sama dengan sudah dibayar
+
+Di Odoo, status Posted artinya dokumen sudah divalidasi dan sudah masuk jurnal akuntansi.
+
+Tapi Posted bukan berarti sudah dibayar.
+
+Perbedaannya:
+
+Status / Aksi	Arti
+Draft	Belum masuk pembukuan
+Posted	Sudah valid dan masuk jurnal
+Sent	Sudah dikirim ke customer
+Not Paid	Belum dibayar
+In Payment	Ada pembayaran, menunggu pencocokan
+Paid	Sudah lunas dan sudah cocok/reconcile
+
+Kesimpulan:
+
+Posted = sah secara akuntansi
+Sent = sudah dikirim/tagihkan ke customer
+Paid = sudah dibayar dan direkonsiliasi
+5. Balance Sheet adalah posisi keuangan pada satu tanggal
+
+Balance Sheet / Neraca adalah laporan posisi keuangan perusahaan pada tanggal tertentu.
+
+Contoh:
+
+Balance Sheet per 31 Maret 2026
+
+Artinya laporan itu menunjukkan posisi perusahaan pada tanggal 31 Maret 2026.
+
+Balance Sheet berisi:
+
+Aset
+Utang / Kewajiban
+Ekuitas / Modal
+
+Rumus dasarnya:
+
+Aset = Utang + Ekuitas
+6. Profit and Loss adalah laporan performa selama periode
+
+Profit and Loss / Laba Rugi menunjukkan performa bisnis selama periode tertentu.
+
+Contoh:
+
+Profit and Loss 1 Januari - 31 Maret 2026
+
+Artinya laporan ini menunjukkan pendapatan, beban, dan laba selama Q1.
+
+Perbedaan penting:
+
+Laporan	Menjawab
+Balance Sheet	Perusahaan punya aset, utang, dan modal berapa pada tanggal tertentu
+Profit and Loss	Perusahaan untung atau rugi berapa selama periode tertentu
+
+Analogi:
+
+Balance Sheet = foto kondisi perusahaan
+Profit and Loss = video perjalanan bisnis selama periode tertentu
+7. Balance Sheet tetap bisa dipakai untuk Q1
+
+Balance Sheet bisa dipakai untuk Kuartal 1, tapi cara bacanya:
+
+Balance Sheet per akhir Q1
+
+Misalnya:
+
+Balance Sheet per 31 Maret 2026
+
+Bukan berarti aktivitas selama Q1, tapi posisi keuangan perusahaan di akhir Q1.
+
+Kalau mau melihat performa selama Q1, gunakan Profit and Loss.
+
+8. Sebagai CEO, Balance Sheet dipakai untuk melihat kesehatan perusahaan
+
+Balance Sheet membantu CEO melihat apakah perusahaan sehat atau rapuh.
+
+Yang dicek CEO dari Balance Sheet:
+
+Cash perusahaan cukup atau tidak
+Piutang terlalu besar atau tidak
+Utang aman atau berbahaya
+Inventory produktif atau menumpuk
+Aset perusahaan benar-benar berguna atau tidak
+Ekuitas naik atau turun
+
+Kesimpulan penting:
+
+Profit and Loss menunjukkan perusahaan untung atau rugi.
+Balance Sheet menunjukkan perusahaan kuat atau rapuh.
+9. Laba tidak sama dengan cash
+
+Sudah dipahami bahwa perusahaan bisa terlihat laba, tapi cash sedikit.
+
+Contoh:
+
+Laba Q1              Rp500.000.000
+Cash di bank          Rp30.000.000
+Piutang pelanggan    Rp800.000.000
+
+Artinya perusahaan untung secara laporan, tapi uangnya belum tentu sudah masuk ke bank.
+
+Sebagian laba bisa masih berbentuk:
+
+Piutang
+Inventory
+Aset lain
+
+Kesimpulan:
+
+Laba ≠ Cash
+Piutang ≠ Uang yang sudah aman
+10. Piutang adalah tagihan customer yang belum dibayar
+
+Piutang muncul ketika perusahaan sudah membuat invoice, tapi customer belum membayar.
+
+Contoh:
+
+Invoice ke customer: Rp100.000.000
+Customer belum bayar
+
+Maka di laporan muncul:
+
+Piutang Usaha Rp100.000.000
+
+Piutang adalah aset, karena secara teori itu hak perusahaan untuk menerima uang.
+
+Tapi piutang tetap punya risiko, karena bisa saja sulit ditagih.
+
+11. Aged Receivable dipakai untuk melihat umur piutang
+
+Aged Receivable adalah laporan umur piutang customer.
+
+Fungsinya:
+
+Melihat customer mana yang belum bayar
+Melihat berapa lama invoice telat dibayar
+Melihat piutang yang masih aman atau mulai bahaya
+
+Contoh kategori:
+
+Belum jatuh tempo
+1-30 hari telat
+31-60 hari telat
+61-90 hari telat
+>90 hari telat
+
+Pemahaman penting:
+
+Piutang Rp1 miliar yang baru 7 hari berbeda dengan piutang Rp1 miliar yang sudah 180 hari.
+
+Semakin tua piutang, semakin besar risiko tidak tertagih.
+
+12. Partner Ledger adalah buku riwayat transaksi partner
+
+Partner Ledger adalah laporan detail transaksi per partner.
+
+Partner bisa berupa:
+
+Customer
+Vendor
+
+Partner Ledger menjawab:
+
+Customer ini punya invoice apa saja?
+Sudah bayar berapa?
+Masih sisa berapa?
+Ada credit note atau koreksi apa?
+
+Contoh isi Partner Ledger:
+
+Invoice
+Payment
+Credit Note
+Journal Entry
+Saldo akhir
+
+Jadi Partner Ledger seperti buku rekening khusus untuk satu customer/vendor.
+
+13. Customer Statement adalah ringkasan saldo customer
+
+Customer Statement adalah laporan yang bisa diberikan ke customer untuk menunjukkan posisi tagihannya.
+
+Isinya biasanya:
+
+Invoice customer
+Credit note
+Payment
+Saldo akhir
+
+Fungsinya:
+
+Memberi tahu customer tagihan mana yang masih terbuka
+Memberi ringkasan transaksi
+Menjadi dokumen pendukung penagihan
+
+Di Odoo 19, Customer Statement bisa dibuka dari beberapa tempat:
+
+Aged Receivable → tombol Statement
+Customer → tombol Due → ubah report ke Customer Statement
+Partner Ledger / Report selector → Customer Statement
+14. Follow-up Report berbeda dari Customer Statement
+
+Follow-up Report dipakai untuk menagih customer yang punya invoice due atau overdue.
+
+Perbedaannya:
+
+Laporan	Fungsi
+Customer Statement	Ringkasan posisi akun customer
+Follow-up Report	Alat bantu penagihan invoice due/overdue
+Partner Ledger	Detail mutasi transaksi partner
+Aged Receivable	Analisis umur piutang
+
+Pemahaman penting:
+
+Customer Statement = informasi saldo
+Follow-up Report = alat untuk follow-up pembayaran
+15. Angka minus merah di Aged Receivable/Partner Ledger bukan otomatis rugi
+
+Di screenshot Odoo, angka merah minus seperti:
+
+$ -11,750
+$ -20,000
+
+bukan otomatis berarti rugi.
+
+Dalam konteks receivable, angka minus bisa berarti:
+
+Credit Note
+Payment
+Refund
+Koreksi invoice
+Pengurang piutang
+
+Contoh:
+
+Invoice customer        $31,750
+Credit Note 1          -$11,750
+Credit Note 2          -$20,000
+Saldo akhir             $0
+
+Artinya tagihan customer sudah tertutup oleh credit note.
+
+16. RINV adalah Customer Credit Note
+
+Di Odoo, dokumen seperti:
+
+RINV/2026/00001
+
+adalah Customer Credit Note.
+
+Credit Note berfungsi untuk mengurangi tagihan customer.
+
+Contoh:
+
+Invoice awal       $31,750
+Credit Note        $11,750
+Sisa tagihan       $20,000
+
+Kalau credit note totalnya sama dengan invoice, maka saldo customer bisa menjadi nol.
+
+17. Outstanding debits artinya ada invoice/debit terbuka yang bisa dicocokkan
+
+Ketika muncul pesan:
+
+You have outstanding debits listed below for this customer.
+
+Artinya Odoo menemukan ada debit terbuka milik customer tersebut, biasanya invoice yang masih bisa dicocokkan dengan credit note/payment.
+
+Kalau sedang membuka Credit Note, lalu muncul invoice di outstanding debits, maka Odoo menawarkan untuk mencocokkan credit note tersebut dengan invoice customer.
+
+18. Inventory produktif adalah stok yang cepat bergerak
+
+Inventory besar belum tentu sehat.
+
+Inventory produktif adalah stok yang cepat berubah menjadi:
+
+Penjualan
+Piutang
+Cash
+Laba
+
+Contoh stok produktif:
+
+Barang cepat laku
+Bahan baku yang segera dipakai produksi
+Barang jadi yang demand-nya tinggi
+Spare part penting untuk operasional
+
+Stok tidak produktif:
+
+Barang lama tidak bergerak
+Barang rusak
+Barang expired
+Barang ketinggalan model
+Barang susah dijual
+
+Kesimpulan:
+
+Inventory besar ≠ selalu bagus
+Inventory yang bagus adalah inventory yang bergerak
+19. Cara cek inventory cepat berubah jadi uang
+
+Beberapa indikator yang bisa dipakai:
+
+Inventory Turnover
+Days Inventory
+Slow Moving Stock
+Dead Stock
+Riwayat penjualan per produk
+Stok yang tidak bergerak >90 hari
+
+Pertanyaan CEO untuk inventory:
+
+Barang mana yang paling cepat laku?
+Barang mana yang lama diam?
+Berapa stok yang harus didiskon?
+Berapa stok yang mungkin sudah tidak bernilai?
+20. Ekuitas adalah kekayaan bersih pemilik di perusahaan
+
+Ekuitas adalah hak pemilik atas perusahaan setelah semua utang dikurangi.
+
+Rumus:
+
+Ekuitas = Aset - Utang
+
+Contoh:
+
+Aset perusahaan       Rp1.000.000.000
+Utang perusahaan      Rp400.000.000
+Ekuitas               Rp600.000.000
+
+Artinya kekayaan bersih perusahaan adalah Rp600 juta.
+
+21. Contoh akun ekuitas
+
+Ekuitas bisa terdiri dari:
+
+Modal disetor
+Laba ditahan
+Laba tahun berjalan
+Tambahan modal pemilik
+Prive / pengambilan pemilik
+Dividen
+Akumulasi rugi
+
+Jika perusahaan laba, ekuitas naik.
+
+Jika perusahaan rugi atau pemilik mengambil uang, ekuitas turun.
+
+22. Modal pemilik bukan otomatis utang perusahaan
+
+Kalau pemilik memasukkan uang ke perusahaan, harus jelas dicatat sebagai apa.
+
+Ada dua kemungkinan:
+
+Sebagai modal
+Debit  : Bank
+Credit : Modal Pemilik
+
+Ini masuk ke ekuitas.
+
+Perusahaan tidak memperlakukannya seperti utang biasa.
+
+Sebagai pinjaman pemilik
+Debit  : Bank
+Credit : Utang kepada Pemilik
+
+Ini masuk ke liabilities/utang.
+
+Perusahaan punya kewajiban mengembalikannya.
+
+Kesimpulan:
+
+Uang dari pemilik bisa menjadi modal atau utang.
+Tergantung dicatat sebagai apa sejak awal.
+23. Laba ditahan adalah laba yang tidak dibagikan
+
+Laba ditahan berarti laba yang tetap disimpan di perusahaan.
+
+Contoh:
+
+Laba bersih tahun ini       Rp600.000.000
+Dibagikan ke pemilik        Rp100.000.000
+Ditahan di perusahaan       Rp500.000.000
+
+Maka Rp500 juta menjadi laba ditahan.
+
+Laba ditahan dipakai untuk:
+
+Modal kerja
+Ekspansi
+Bayar kewajiban
+Cadangan cash
+Investasi bisnis
+24. Gaji dan dividen berbeda
+
+Gaji adalah bayaran karena seseorang bekerja di perusahaan.
+
+Dividen adalah pembagian laba karena seseorang memiliki saham/kepemilikan.
+
+Hal	Gaji	Dividen
+Dasar	Bekerja	Memiliki perusahaan/saham
+Masuk P&L	Ya, sebagai beban	Tidak sebagai beban operasional
+Diterima oleh	Karyawan/direktur	Pemilik/pemegang saham
+Waktu	Bisa bulanan	Biasanya setelah laba diketahui
+
+Owner yang bekerja bisa menerima gaji.
+Owner sebagai pemilik juga bisa menerima dividen jika perusahaan membagikan laba.
+
+25. Karyawan tidak otomatis mendapat dividen
+
+Karyawan seperti OB, staf, manager, atau karyawan biasa tidak otomatis mendapat dividen.
+
+Mereka mendapat:
+
+Gaji
+Tunjangan
+THR
+Bonus
+Komisi
+Insentif
+Profit sharing jika ada kebijakan perusahaan
+
+Mereka hanya mendapat dividen jika mereka juga pemegang saham/pemilik.
+
+26. Laba bisa diambil pemilik melalui beberapa cara
+
+Cara pemilik mengambil uang dari perusahaan:
+
+Gaji
+Dividen
+Prive / owner drawing
+Pengembalian pinjaman pemilik
+Reimbursement
+
+Tapi harus jelas pencatatannya.
+
+Pemahaman penting:
+
+Ambil uang sebagai gaji ≠ ambil uang sebagai dividen
+Ambil uang sebagai dividen ≠ pengembalian pinjaman owner
+27. Tidak ada persentase tetap untuk pembagian laba
+
+Tidak ada aturan umum bahwa laba harus dibagi sekian persen.
+
+Keputusan pembagian laba tergantung:
+
+Cash tersedia
+Utang jatuh tempo
+Pajak
+Kebutuhan modal kerja
+Rencana ekspansi
+Piutang bisa ditagih atau tidak
+Kondisi bisnis ke depan
+
+Contoh:
+
+Laba Rp600 juta
+Dividen Rp100 juta
+
+Secara persentase:
+
+100 juta / 600 juta = 16,7%
+
+Itu belum tentu besar. Aman atau tidaknya tergantung cash perusahaan.
+
+Kalau cash tipis, pembagian Rp100 juta bisa berbahaya.
+Kalau cash kuat, utang aman, dan operasional cukup, bisa saja wajar.
+
+28. Laba menambah ekuitas, tapi aset juga bisa ikut bertambah
+
+Jika perusahaan laba, ekuitas bertambah.
+
+Tapi laba biasanya muncul dari transaksi yang juga memengaruhi aset.
+
+Contoh:
+
+Invoice customer Rp1.000.000.000
+Biaya Rp500.000.000
+Laba Rp500.000.000
+
+Kalau invoice belum dibayar:
+
+Piutang naik Rp1.000.000.000
+Laba naik Rp500.000.000
+Ekuitas naik Rp500.000.000
+
+Piutang adalah aset.
+Laba adalah penambah ekuitas.
+
+Kesimpulan:
+
+Piutang masuk aset, bukan ekuitas.
+Laba menambah ekuitas.
+Aset dan ekuitas bisa sama-sama berubah karena transaksi yang sama.
+29. Piutang yang sulit ditagih jangan langsung diikhlaskan
+
+Jika customer sulit bayar, langkahnya bukan langsung menghapus piutang.
+
+Urutan yang lebih rapi:
+
+Cek dokumen kontrak/PO/SPK
+Cek BAST/bukti serah terima
+Kirim invoice dan customer statement
+Follow-up resmi
+Negosiasi termin/cicilan
+Stop layanan berikutnya jika memungkinkan
+Somasi/legal notice jika nominal besar
+Baru pertimbangkan write-off jika benar-benar tidak tertagih
+
+Jika piutang benar-benar tidak tertagih, bisa masuk kategori:
+
+Bad debt
+Piutang ragu-ragu
+Write-off
+30. Dividen saham IPO tidak pasti
+
+Kalau membeli saham perusahaan IPO, dividen tidak otomatis pasti setiap tahun.
+
+Dividen tergantung:
+
+Perusahaan laba atau tidak
+Cash tersedia atau tidak
+Kebijakan dividen
+Kebutuhan ekspansi
+Keputusan RUPS
+Kondisi utang perusahaan
+
+Saham memberi hak atas potensi dividen, bukan jaminan dividen.
+
+Kesimpulan:
+
+Dividen saham tidak fixed.
+Tidak pasti setiap tahun.
+Bisa ada, bisa tidak.
